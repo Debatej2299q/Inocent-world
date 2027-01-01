@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Inocent World — a friendly WhatsApp chatting group. Strangers in, friends out." />
+<link rel="icon" href="data:," />
+<title>Inocent World — Strangers in. Friends out.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><span class="mark">i.</span> Inocent&nbsp;World</a>
+    <nav>
+      <a href="#vibe">Pick your vibe</a>
+      <a href="#rules">House rules</a>
+      <a href="#faq">FAQ</a>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">🌙</button>
+      <a class="join-mini" data-link="group" href="#" target="_blank" rel="noopener">Join the group ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="sticker">💚 a WhatsApp group with good vibes</span>
+        <h1>Strangers in.<br><span class="hl">Friends out.</span> 🫶</h1>
+        <p class="lede">Inocent World is your little escape from everyday chaos — <b>memes, real conversations,</b> and people who'll feel like old friends by Friday.</p>
+        <div class="cta-row">
+          <a class="btn btn-join" data-link="group" href="#" target="_blank" rel="noopener">💬 Join the group</a>
+          <a class="btn btn-ghost" data-link="channel" href="#" target="_blank" rel="noopener">📣 Follow the channel</a>
+        </div>
+        <div class="chips">
+          <span class="chip"><span class="dot"></span> 24/7 good vibes</span>
+          <span class="chip">🌍 People from everywhere</span>
+          <span class="chip">🇮🇳 <span class="clock" id="clock">--:--</span> IST</span>
+        </div>
+      </div>
+
+      <div class="phone-zone" id="phoneZone">
+        <div class="phone" aria-label="A peek at the Inocent World group chat vibe">
+          <div class="screen">
+            <div class="chat-head">
+              <span class="ava">i.</span>
+              <div><b>Inocent World 💚</b><small>Roman, Database, Inocent, Mahendra, Zarr + you</small></div>
+              <span class="icons"><span>📹</span><span>📞</span></span>
+            </div>
+            <div class="pinned">📌 <span><b>Pinned:</b> be kind, no spam, memes encouraged</span></div>
+            <div class="chat-body" id="chatBody"></div>
+            <div class="chat-input">
+              <span class="field">Say hi to your new people…</span>
+              <a class="send-btn" data-link="group" href="#" target="_blank" rel="noopener" aria-label="Join the WhatsApp group">➤</a>
+            </div>
+          </div>
+        </div>
+        <div class="reactions">
+          <span>Tap to react:</span>
+          <button class="react-btn" data-emoji="🫶" aria-label="React with heart hands">🫶</button>
+          <button class="react-btn" data-emoji="😂" aria-label="React laughing">😂</button>
+          <button class="react-btn" data-emoji="💚" aria-label="React green heart">💚</button>
+          <button class="react-btn" data-emoji="🔥" aria-label="React fire">🔥</button>
+        </div>
+        <p class="peek-note">↑ a peek at the vibe — illustrative chat, real group one tap away</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARQUEE -->
+  <div class="marquee-zone" aria-hidden="true">
+    <div class="marquee"><div class="marquee-track" id="marqueeTrack"></div></div>
+  </div>
+
+  <!-- VIBE PICKER -->
+  <section id="vibe">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Pick your vibe 🎭</h2>
+        <p>We'll write your first message. You just hit send.</p>
+      </div>
+      <div class="vibe-card">
+        <div class="vibe-btns" id="vibeBtns">
+          <button class="vibe-btn active" data-vibe="shy">🥺 Shy newcomer</button>
+          <button class="vibe-btn" data-vibe="chaos">🌪️ Chaos gremlin</button>
+          <button class="vibe-btn" data-vibe="meme">👑 Meme lord</button>
+          <button class="vibe-btn" data-vibe="thinker">🌙 2 AM thinker</button>
+        </div>
+        <div class="vibe-out">
+          <div class="draft"><span id="draftText"></span><span class="meta">your first message · <span class="ticks">✓✓</span></span></div>
+          <div class="vibe-actions">
+            <button class="copy-btn" id="copyBtn">📋 Copy my intro</button>
+            <button class="dice-btn" id="diceBtn">🎲 Icebreaker instead</button>
+          </div>
+        </div>
+        <p class="vibe-hint">Copy it, join the group, paste, send. Instant main-character energy. ✨</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RULES + NOTICEBOARD -->
+  <section id="rules">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>House rules 🏡</h2>
+        <p>Four rules. Zero drama. Plus the noticeboard.</p>
+      </div>
+      <div class="duo">
+        <div class="rules">
+          <div class="rule"><span class="ico">🤝</span><h3>Respect everyone</h3><p>Different opinions, cultures, vibes — all welcome. Kindness is the whole point.</p></div>
+          <div class="rule"><span class="ico">🚫</span><h3>No hate, ever</h3><p>No harassment, bullying, threats or discrimination. Instant vibe-killer, instant out.</p></div>
+          <div class="rule"><span class="ico">🔒</span><h3>Protect privacy</h3><p>Never share anyone's number, photos or screenshots without their permission.</p></div>
+          <div class="rule"><span class="ico">🧹</span><h3>No spam zone</h3><p>No scams, floods or unwanted promotion. Keep it appropriate for everyone.</p></div>
+          <p class="rules-foot">👑 Admins keep the peace — listen to them, raise concerns calmly.</p>
+        </div>
+        <aside class="board">
+          <span class="pin">📌 Noticeboard</span>
+          <h3>Fresh from the group</h3>
+          <div class="note">
+            <b>Welcome to Inocent World!</b>
+            <p>We're happy you're here. Say hello, get comfortable and make yourself at home.</p>
+            <small>COMMUNITY NOTE</small>
+          </div>
+          <div class="note">
+            <b>Bring kindness into every conversation</b>
+            <p>Let's keep this a friendly, respectful and safe space for everyone.</p>
+            <small>COMMUNITY REMINDER</small>
+          </div>
+          <a class="btn" data-link="channel" href="#" target="_blank" rel="noopener">📣 Announcements on our channel ↗</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ CHAT -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Ask the group 💬</h2>
+        <p>Tap a question. We answer like we chat.</p>
+      </div>
+      <div class="faq-chat" id="faqChat"></div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <div class="wrap">
+    <div class="final">
+      <h2>Your people might<br>already be chatting. 👀</h2>
+      <p>One hello can start a conversation. One conversation can start a friendship. Come as you are — leave with a smile.</p>
+      <div class="cta-row">
+        <a class="btn btn-join" data-link="group" href="#" target="_blank" rel="noopener">💚 Join Inocent World</a>
+        <a class="btn btn-ghost" data-link="channel" href="#" target="_blank" rel="noopener">📣 WhatsApp channel</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark">i.</span> Inocent&nbsp;World</a>
+    <p>A little world. A thousand connections. Endless conversations.</p>
+    <p>Made with ♡ by <b>ALx-Techyy</b> · © <span id="year"></span> Inocent World</p>
+    <p class="fine">Not affiliated with WhatsApp / Meta.</p>
+  </div>
+</footer>
+
+<!-- sticky mobile join bar, styled like a message input -->
+<div class="mobile-bar">
+  <span class="field">Message <b>Inocent World</b>…</span>
+  <a class="send-btn" data-link="group" href="#" target="_blank" rel="noopener" aria-label="Join the WhatsApp group">➤</a>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
