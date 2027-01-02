@@ -233,6 +233,121 @@
     }, 550);
   }
 
+
+  /* ---------- today: question of the day + events + shoutouts ---------- */
+  var QUESTIONS = [
+    "Chai or coffee — choose your fighter ☕",
+    "What's a tiny thing that made you smile today? 🌼",
+    "Mountains or beaches — final answer? 🏔️🏖️",
+    "Drop the last song you played. No cheating 🎧",
+    "Pineapple on pizza: yes or jail? 🍕",
+    "If money didn't matter, what would you do all day? 💭",
+    "Describe your mood using only emojis 👇",
+    "What's your most-used emoji? It says everything 😭",
+    "Early bird or night owl? 🦉",
+    "One food you could eat forever? 🍜",
+    "What's the best compliment you've ever received? 💚",
+    "If you could relive one day, which one? 🌙",
+    "Window seat or aisle seat? ✈️",
+    "What's a skill you wish you had instantly? ✨",
+    "Sweet or spicy — pick a side 🌶️🍬",
+    "Your favourite childhood cartoon? 📺",
+    "If Inocent World had a theme song, what would it be? 🎶",
+    "What's the weirdest food combination you love? 👀",
+    "Texting or voice notes? 🎙️",
+    "One place in India everyone should visit once? 🇮🇳",
+    "What's your go-to comfort movie? 🎬",
+    "Summer or winter person? ☀️❄️",
+    "If you won a free trip tomorrow, where to? 🧳",
+    "What's the last thing you laughed out loud at? 😂",
+    "Books or movies — which tells better stories? 📚",
+    "Your dream superpower, but only for boring tasks? 🦸",
+    "What's one small win from this week? 🏆",
+    "Maggi at midnight or biryani on Sunday? 🍽️",
+    "If you could talk to your younger self, one line? 💌",
+    "What's a song that instantly fixes your mood? 🎵",
+    "Rate today out of 10 — and why? ⭐"
+  ];
+  function istDayIndex(){
+    var parts = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()).split("-");
+    return Math.floor(Date.UTC(+parts[0], +parts[1]-1, +parts[2]) / 86400000);
+  }
+  var qotdEl = document.getElementById("qotdText"),
+      qotdInput = document.getElementById("qotdInput"),
+      qIndex = istDayIndex() % QUESTIONS.length;
+  function showQuestion(){ if(qotdEl) qotdEl.textContent = QUESTIONS[qIndex]; }
+  showQuestion();
+  var shuffleBtn = document.getElementById("qotdShuffle");
+  if(shuffleBtn) shuffleBtn.addEventListener("click", function(){
+    var next; do { next = Math.floor(Math.random() * QUESTIONS.length); } while(next === qIndex);
+    qIndex = next; showQuestion();
+  });
+  var qotdCopy = document.getElementById("qotdCopy");
+  if(qotdCopy) qotdCopy.addEventListener("click", function(){
+    var ans = qotdInput && qotdInput.value.trim();
+    var text = "💬 Question of the day: " + QUESTIONS[qIndex] +
+               (ans ? "\nMy answer: " + ans : "\nWhat's your answer?");
+    function done(){ showToast("Copied! Drop it in the group 💬"); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch(e) {}
+    ta.remove();
+  }
+
+  var escHTML = function(s){ return String(s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
+  var FALLBACK = {
+    events: [
+      {emoji:"🎉", title:"Weekend Hangout", date:"2027-01-09T20:00:00+05:30", note:"Voice chat, bakaiti and zero agenda. Bring chai."},
+      {emoji:"😂", title:"Meme Battle", date:"2027-01-10T19:00:00+05:30", note:"Best meme wins the crown for the week."}
+    ],
+    shoutouts: [
+      {emoji:"🏆", title:"Member of the Week", name:"Inocent", note:"Keeping the vibes immaculate, as always."},
+      {emoji:"👑", title:"Meme Lord", name:"Roman", note:"Alarm clock jokes still undefeated."},
+      {emoji:"🌙", title:"Night Owl", name:"Zarr", note:"Last one awake, first one to say good morning."}
+    ]
+  };
+  var nextEventAt = null;
+  function renderToday(data){
+    var now = Date.now();
+    var events = (data.events || []).filter(function(e){ return new Date(e.date).getTime() > now; })
+      .sort(function(a,b){ return new Date(a.date) - new Date(b.date); }).slice(0,3);
+    nextEventAt = events.length ? new Date(events[0].date).getTime() : null;
+    var list = document.getElementById("eventsList");
+    if(list){
+      list.innerHTML = events.length ? events.map(function(e){
+        var when = new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit",hour12:true}).format(new Date(e.date));
+        return '<div class="event"><span class="eico">' + escHTML(e.emoji || "🎉") + '</span><div><b>' +
+               escHTML(e.title) + '</b><span class="when">' + when + ' IST</span><p>' + escHTML(e.note || "") + "</p></div></div>";
+      }).join("") : '<p class="today-hint">New event dropping soon — watch this space 👀</p>';
+    }
+    var wall = document.getElementById("shoutoutsList");
+    if(wall && Array.isArray(data.shoutouts)){
+      wall.innerHTML = data.shoutouts.slice(0,4).map(function(sh){
+        return '<div class="shout"><span class="sico">' + escHTML(sh.emoji || "💚") + '</span><div><small>' +
+               escHTML(sh.title) + "</small><b>" + escHTML(sh.name) + "</b><p>" + escHTML(sh.note || "") + "</p></div></div>";
+      }).join("");
+    }
+  }
+  function tickCountdown(){
+    var ids = ["cdD","cdH","cdM","cdS"], vals = ["–","–","–","–"];
+    if(nextEventAt){
+      var diff = Math.max(0, nextEventAt - Date.now());
+      vals = [Math.floor(diff/86400000), Math.floor(diff/3600000)%24,
+              Math.floor(diff/60000)%60, Math.floor(diff/1000)%60]
+             .map(function(n){ return String(n).padStart(2,"0"); });
+    }
+    ids.forEach(function(id,i){ var el = document.getElementById(id); if(el) el.textContent = vals[i]; });
+  }
+  renderToday(FALLBACK); tickCountdown(); setInterval(tickCountdown, 1000);
+  fetch("./content.json").then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(data){ renderToday(data); tickCountdown(); }).catch(function(){});
+
   /* ---------- noticeboard from updates.json ---------- */
   fetch("./updates.json").then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(items){
     if(!Array.isArray(items) || !items.length) return;

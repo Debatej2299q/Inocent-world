@@ -38,6 +38,7 @@
     <a class="brand" href="#top"><span class="mark">i.</span> Inocent&nbsp;World</a>
     <nav>
       <a href="#vibe">Pick your vibe</a>
+      <a href="#today">Today</a>
       <a href="#rules">House rules</a>
       <a href="#faq">FAQ</a>
       <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">🌙</button>
@@ -120,6 +121,44 @@
           </div>
         </div>
         <p class="vibe-hint">Copy it, join the group, paste, send. Instant main-character energy. ✨</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TODAY: DAILY QUESTION + EVENTS + SHOUTOUTS -->
+  <section id="today">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Today in Inocent World 🌿</h2>
+        <p>A new question every day, events to look forward to, and our favourite people.</p>
+      </div>
+      <div class="today-grid">
+        <article class="today-card qotd">
+          <span class="today-tag">💬 Question of the day</span>
+          <h3 id="qotdText">Loading today's question…</h3>
+          <div class="qotd-answer">
+            <input id="qotdInput" type="text" maxlength="140" placeholder="Type your answer…" aria-label="Your answer to the question of the day">
+          </div>
+          <div class="today-actions">
+            <button class="copy-btn" id="qotdCopy">📋 Copy for the group</button>
+            <button class="dice-btn" id="qotdShuffle">🎲 Another one</button>
+          </div>
+          <p class="today-hint">New question every day at midnight IST. Answer it in the group!</p>
+        </article>
+        <article class="today-card events">
+          <span class="today-tag">🎉 Coming up</span>
+          <div class="countdown" id="countdown" aria-live="off">
+            <div><b id="cdD">–</b><small>days</small></div>
+            <div><b id="cdH">–</b><small>hrs</small></div>
+            <div><b id="cdM">–</b><small>min</small></div>
+            <div><b id="cdS">–</b><small>sec</small></div>
+          </div>
+          <div id="eventsList"></div>
+        </article>
+        <article class="today-card shoutouts">
+          <span class="today-tag">📣 Shoutout wall</span>
+          <div id="shoutoutsList"></div>
+        </article>
       </div>
     </div>
   </section>

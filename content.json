@@ -1,0 +1,49 @@
+{
+  "_comment": "Edit events and shoutouts here. Dates use IST (+05:30). The site shows the next upcoming events with a live countdown.",
+  "events": [
+    {
+      "emoji": "🎉",
+      "title": "Weekend Hangout",
+      "date": "2027-01-09T20:00:00+05:30",
+      "note": "Voice chat, bakaiti and zero agenda. Bring chai."
+    },
+    {
+      "emoji": "😂",
+      "title": "Meme Battle",
+      "date": "2027-01-10T19:00:00+05:30",
+      "note": "Best meme wins the crown for the week."
+    },
+    {
+      "emoji": "🎬",
+      "title": "Movie Night",
+      "date": "2027-01-15T21:00:00+05:30",
+      "note": "Group picks the movie, everyone reacts live."
+    }
+  ],
+  "shoutouts": [
+    {
+      "emoji": "🏆",
+      "title": "Member of the Week",
+      "name": "Inocent",
+      "note": "Keeping the vibes immaculate, as always."
+    },
+    {
+      "emoji": "👑",
+      "title": "Meme Lord",
+      "name": "Roman",
+      "note": "Alarm clock jokes still undefeated."
+    },
+    {
+      "emoji": "🌙",
+      "title": "Night Owl",
+      "name": "Zarr",
+      "note": "Last one awake, first one to say good morning."
+    },
+    {
+      "emoji": "🎂",
+      "title": "Birthday Corner",
+      "name": "Your name here",
+      "note": "Tell an admin your birthday to get featured!"
+    }
+  ]
+}

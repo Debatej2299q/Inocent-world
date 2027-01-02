@@ -12,6 +12,7 @@ A friendly WhatsApp chatting group where strangers become friends. This reposito
 | `app.js` | Chat animation, vibe picker, FAQ, and theme switch |
 | `favicon.svg` | Browser tab icon — a chat bubble with a heart |
 | `functions/og-image.js` | Social preview image (1200×630) served at `/og-image` for WhatsApp/X/Facebook link previews |
+| `content.json` | Events (with countdown) and the shoutout wall — edit dates/names here |
 | `updates.json` | Noticeboard announcements — edit and commit, and the site updates itself |
 
 ## Changing the links
